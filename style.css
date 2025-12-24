@@ -1,0 +1,1258 @@
+/* --- 1. COLOR VARIABLES --- */
+:root {
+    --prussian-blue: #003153; 
+    --accent-green: #2E8B57; 
+    --white: #ffffff;
+    --text-dark: #333333;
+    --text-grey: #666666;
+    --hero-highlight: #3b82f6; 
+    --btn-blue: #0066cc; 
+}
+
+/* --- 2. GLOBAL RESET --- */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-dark);
+    line-height: 1.6;
+    overflow-x: hidden; /* Prevents horizontal scrollbar */
+}
+
+a { text-decoration: none; }
+
+/* --- 3. NAVIGATION BAR --- */
+/* --- GLASSY TRANSPARENT HEADER --- */
+header {
+    /* 1. Make background transparent/glassy */
+    background: rgba(255, 255, 255, 0.1); /* 10% opaque white */
+    backdrop-filter: blur(10px);          /* Blurs what's behind it */
+    -webkit-backdrop-filter: blur(10px);  /* Safari support */
+    
+    /* 2. Position it ON TOP of the image */
+    position: fixed; 
+    top: 0; 
+    left: 0;
+    width: 100%;
+    z-index: 1000; /* Ensures it floats above everything */
+    
+    /* 3. Remove default borders/shadows if you want it cleaner */
+    box-shadow: none; 
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1); /* Subtle edge */
+
+    /* 4. Layout (Keep existing) */
+    height: 80px;
+    display: flex;
+    align-items: center;
+    padding: 0 5%;
+}
+
+/* Optional: Since the header is now floating, you might want to 
+   add some top padding to the Hero so text doesn't hide behind the logo */
+.hero {
+    padding-top: 80px; 
+}
+.logo-container { display: flex; align-items: center; gap: 10px; }
+
+.logo-text { font-size: 1.5rem; font-weight: 800; letter-spacing: -0.5px; }
+.text-blue { color: var(--prussian-blue); }
+.text-green { color: var(--accent-green); }
+nav {
+    /* THIS IS THE KEY FIX: */
+    margin-left: auto; /* Pushes the nav (and button) to the far right */
+    margin-right: 30px; /* Adds space between the Links and the Button */
+}
+
+nav ul { 
+    display: flex; 
+    list-style: none; 
+    gap: 30px; /* Space between each link */
+}
+nav a {
+    color: #000000; /* Black text */
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: color 0.3s ease;
+}
+nav a:hover {
+    color: var(--accent-green); /* Green on hover */
+}
+.btn-reach {
+    background-color: #000000; 
+    color: var(--white);
+    padding: 10px 25px;
+    border-radius: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: background-color 0.3s ease;
+    /* ensure button doesn't shrink */
+    white-space: nowrap; 
+}
+.btn-reach:hover {
+    background-color: var(--accent-green); 
+}
+/* --- 4. HERO SECTION --- */
+/* --- HERO SECTION --- */
+.hero {
+    position: relative; /* CRITICAL: Holds the video inside this box */
+    width: 100%;
+    height: 100vh;      /* Full screen height */
+    display: flex;      /* Centers the text */
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;   /* Crops any video spillover */
+}
+.back-video {
+    position: absolute; /* Takes it out of the flex flow */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;  /* Ensures it stretches to fill screen without distorting */
+    z-index: -2;        /* Puts it way behind text */
+}
+.hero-content {
+    position: relative;
+    z-index: 1;
+    text-align: center;
+    max-width: 900px;
+    
+}
+/* --- TYPEWRITER EFFECT (FIXED) --- */
+.hero h1 {
+    font-size: 3rem; 
+    line-height: 1.2;
+    margin-bottom: 1.5rem;
+    font-weight: 800;
+    /* Optional: Ensure H1 text alignment is explicitly center */
+    text-align: center; 
+}
+
+.typewriter {
+    display: inline-block;
+    overflow: hidden; 
+    white-space: nowrap; 
+    border-right: 4px solid var(--hero-highlight); /* The blinking cursor */
+    width: 0;
+    vertical-align: bottom;
+    color: black;
+    
+    /* Steps(38): Matches the approx character count of "Transforming Business with Advanced AI"
+       Duration: 3s
+    */
+    animation: 
+        typing 2s steps(40, end) forwards, 
+        blink 0.75s step-end infinite;
+    
+    animation-delay: 0.2s;
+}
+
+.highlight { color: var(--hero-highlight); }
+
+.hero p {
+    font-size: 1.1rem;
+    color: black;
+    margin-bottom: 2.5rem;
+    max-width: 700px;
+    /* ADDED: Centers the paragraph block itself */
+    margin-left: auto;
+    margin-right: auto;
+}
+
+/* --- BUTTONS --- */
+.hero-buttons {
+    display: flex;
+    gap: 20px;
+    /* ADDED: Centers the buttons horizontally */
+    justify-content: center; 
+}
+/* --- PRIMARY BUTTON (Get Started) --- */
+.btn-primary {
+    background-color: var(--btn-blue);
+    color: var(--white);
+    padding: 15px 35px;
+    border-radius: 50px; /* Makes it pill-shaped (more modern) */
+    font-weight: 600;
+    font-size: 1rem;
+    border: none;
+    
+    /* The Glow Effect */
+    box-shadow: 0 4px 15px rgba(0, 102, 204, 0.4); 
+    transition: all 0.3s ease;
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(0, 102, 204, 0.6); /* Stronger glow on hover */
+}
+
+/* --- SECONDARY BUTTON (Explore Services) --- */
+.btn-secondary {
+    background-color: rgba(255, 255, 255, 0.1); /* Slight white tint */
+    backdrop-filter: blur(5px); /* Blurs the circuit lines behind the text */
+    
+    color: #000000; 
+    border: 2px solid #000000; /* Slightly thicker border */
+    
+    padding: 15px 35px;
+    border-radius: 50px; /* Pill-shaped */
+    font-weight: 600;
+    font-size: 1rem;
+    transition: all 0.3s ease;
+}
+
+.btn-secondary:hover {
+    background-color: #000000;
+    color: #ffffff;
+    border-color: #000000;
+    transform: translateY(-3px);
+}
+/* --- ANIMATION KEYFRAMES (FIXED) --- */
+@keyframes typing {
+    from { width: 0; }
+    /* 39ch is the specific width for your sentence in the Inter font.
+       If the cursor is still too far right, lower this number (e.g., 38ch).
+       If the text is cut off (missing "I"), increase this number (e.g., 40ch).
+    */
+    to { width: 30ch; } 
+}
+
+@keyframes blink {
+    from, to { border-color: transparent; }
+    50% { border-color: var(--hero-highlight); }
+}
+/* --- MOBILE RESPONSIVE --- */
+@media (max-width: 1024px) {
+    /* Tablet/Laptop adjustments */
+    .hero h1 { font-size: 2.2rem; } /* Shrink font so it fits on smaller screens */
+}
+
+@media (max-width: 768px) {
+    header { padding: 0 20px; }
+    nav ul { display: none; }
+    .hero h1 { font-size: 2rem; }
+    
+    /* Disable typewriter on mobile to prevent layout breaking */
+    .typewriter {
+        width: auto;
+        border-right: none;
+        animation: none;
+        white-space: normal;
+    }
+    
+    .hero-buttons { flex-direction: column; }
+/* --- REACH US BUTTON (Pill Shape) --- */
+.btn-reach {
+    background-color: var(--btn-blue);
+    color: var(--white);
+    
+    /* 1. THIS CONTROLS THE SHAPE */
+    border-radius: 50px; /* Makes it fully rounded like "Get Started" */
+    
+    /* 2. Remove default borders */
+    border: none;
+    
+    padding: 10px 25px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+    white-space: nowrap;
+}
+
+.btn-reach:hover {
+    transform: translateY(-3px); /* Hover float effect */
+    box-shadow: 0 4px 15px rgba(0, 102, 204, 0.4); /* Glow effect */
+}
+}
+/* --- LOGO SIZE CONTROL --- */
+.logo{
+    height: 40px;  /* Adjust this number to make it bigger/smaller */
+    width: auto;
+}
+/* --- SERVICES SECTION STYLES --- */
+.services-section {
+    padding: 100px 5%;
+    
+    /* 1. PUT YOUR IMAGE FILENAME HERE */
+    background-image: url('servicesimg.jpg'); 
+    
+    /* 2. THE MAGIC SCROLL EFFECT */
+    background-attachment: scroll; /* This makes the image stay still while content scrolls */
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    /* Optional: Add a dark tint so the white cards pop out */
+    position: relative;
+    z-index: 1;
+}
+
+.section-header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.section-header h2 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: white;
+    margin-bottom: 20px;
+}
+
+.section-header p {
+    max-width: 700px;
+    margin: 0 auto;
+    color: whitesmoke;
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+/* Grid Layout */
+.services-grid {
+    /* Switch to Flexbox to handle the centering better */
+    display: flex;
+    flex-wrap: wrap; /* Allows cards to wrap to the next line */
+    justify-content: center; /* CENTERS the items in the last row */
+    gap: 30px; /* Space between cards */
+    
+    max-width: 1300px;
+    margin: 0 auto;
+}
+.service-card {
+    /* 1. Sizing Logic */
+    /* Grow: 1 (fill space), Shrink: 1, Basis: 350px (minimum width) */
+    flex: 1 1 350px; 
+    
+    /* 2. Important: Stop them from getting too wide */
+    /* This ensures the bottom 2 cards don't stretch to fill the whole screen width.
+       They will match the size of the top cards. */
+    max-width: 400px; 
+    
+    /* Dark Glass Styles (Keep your existing visual styles) */
+    background: rgba(20, 20, 30, 0.6);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 24px;
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform 0.3s ease, background 0.3s ease, box-shadow 0.3s ease;
+}
+/* Hover Effect: Slightly lighter and lifts up */
+/* --- HOVER GLOW EFFECT (Like Reference Image) --- */
+/* --- HOVER EFFECTS: CARD & ICON GLOW --- */
+
+/* 1. The Card Glow (Border + Outer Light) */
+.service-card:hover {
+    transform: translateY(-5px);
+    border-color: #3b82f6; 
+    box-shadow: 0 0 30px rgba(59, 130, 246, 0.4); 
+    background: rgba(30, 40, 70, 0.8);
+}
+
+/* 2. The Icon Glow (Triggered when Card is hovered) */
+.service-card:hover .icon-box svg {
+    /* Change icon color to Neon Blue */
+    color: #3b82f6; 
+    
+    /* This creates the "Neon Tube" glow effect on the lines of the SVG */
+    filter: drop-shadow(0 0 8px #3b82f6); 
+    
+    /* Slight pop animation */
+    transform: scale(1.1);
+    transition: all 0.3s ease;
+}
+
+/* 2. Remove Old Colored Top Borders */
+.border-blue, .border-purple, .border-green {
+    border-top: none !important;
+}
+
+/* 3. Typography (White and Grey) */
+.service-card h3 {
+    color: #ffffff; /* Pure White Title */
+    font-size: 1.5rem;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.service-card p {
+    color: #b0b0b0; /* Light Grey Description */
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+    flex-grow: 1;
+}
+
+/* 4. Icons (Pure White, No Box) */
+.icon-box {
+    /* Remove old colored box styling */
+    background-color: transparent !important;
+    border: none !important;
+    width: auto;
+    height: auto;
+    margin-bottom: 25px;
+    padding: 0;
+}
+
+/* Make the SVG icon itself white */
+.icon-box svg {
+    width: 32px;
+    height: 32px;
+    color: #ffffff; /* Sets stroke/fill to white */
+    /* Ensure fill is none if using stroke icons */
+    fill: none; 
+}
+
+/* 5. Lists (Simple Dots, Grey Text) */
+.service-list {
+    list-style: none; /* Remove default bullets */
+    padding-left: 10px; /* Slight indent */
+    margin-bottom: 30px;
+}
+
+.service-list li {
+    color: #b0b0b0; /* Light grey text */
+    margin-bottom: 12px;
+    position: relative;
+    padding-left: 20px; /* Space for custom dot */
+}
+
+/* Create the custom small dot */
+.service-list li::before {
+    content: ''; /* Empty content for the dot */
+    position: absolute;
+    left: 0;
+    top: 8px; /* Center dot vertically with text */
+    width: 6px;
+    height: 6px;
+    background-color: #ffffff; /* White dot */
+    border-radius: 50%; /* Make it round */
+    
+    /* Remove old checkmark styling */
+    box-shadow: none !important;
+    color: transparent !important;
+    font-size: 0;
+    display: block;
+}
+
+/* 6. Links (Keep Blue) */
+.service-card a {
+    color: #3b82f6; /* Bright Blue like the image */
+    font-weight: 600;
+    text-decoration: none;
+    margin-top: auto; /* Pushes to bottom */
+    font-size: 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transform: translateZ(0); 
+    will-change: transform, backdrop-filter;
+}
+
+.service-card a:hover {
+    gap: 12px; /* Arrow moves on hover */
+    color: #60a5fa; /* Lighter blue */
+}
+/* --- TECHNOLOGY SECTION (Dark Matrix Theme) --- */
+.tech-stack {
+    padding: 100px 5%;
+    min-height: 850px;
+    
+    /* 1. PUT YOUR IMAGE FILENAME HERE */
+    background-image: url('techstack.jpg'); 
+    
+    /* 2. Background Settings */
+    background-size: cover;       /* Fills the whole area */
+    background-position: center;  /* Centers the image */
+    background-repeat: no-repeat;
+    
+    /* 3. Overlay Setup */
+    position: relative; /* Needed for the overlay to sit on top */
+    z-index: 1;         /* Ensures content sits above the overlay */
+    
+    text-align: center;
+}
+.tech-stack::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    
+    /* Adjust the last number (0.85) to control brightness.
+       0.90 = Extremely light (almost white)
+       0.70 = Medium brightness
+       0.50 = Darker
+    */
+    background-color: rgba(255, 255, 255, 0.20); 
+    
+    z-index: 1; /* Sits on top of image, behind text */
+}
+
+/* --- BRING CONTENT TO FRONT --- */
+/* This ensures the Title and Cards sit ON TOP of the white layer */
+.tech-stack > * {
+    position: relative;
+    z-index: 2;
+}
+/* Headers */
+.section-title {
+    font-size: 2.5rem;
+    color: #ffffff;
+    margin-bottom: 10px;
+    font-weight: 800;
+}
+
+.section-subtitle {
+    color: var(--white);
+    margin-bottom: 60px;
+    font-size: 1.1rem;
+}
+
+/* Grid Layout */
+.tech-grid {
+    display: grid;
+    /* Fits 4 cards perfectly */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+    max-width: 1400px;
+    margin: 0 auto;
+}
+
+/* --- THE CARD (tech-column) --- */
+.tech-column {
+    /* Dark Glass Effect */
+    background: rgba(255, 255, 255, 0.03);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    
+    /* Subtle Border */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 20px;
+    padding: 40px 20px;
+    
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    transition: all 0.3s ease;
+}
+
+/* Card Title */
+.tech-column h4 {
+    color: #ffffff;
+    font-size: 1.25rem;
+    margin: 20px 0;
+    font-weight: 700;
+}
+
+/* --- ICONS (FontAwesome) --- */
+.tech-icon {
+    font-size: 3rem; /* Controls icon size */
+    color: #ffffff;   /* Default White */
+    margin-bottom: 10px;
+    transition: all 0.3s ease;
+}
+
+/* --- PILLS (Tags) --- */
+.pill-container {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.tech-pill {
+    background: rgba(255, 255, 255, 0.1); /* Glass Grey */
+    color: #cccccc;
+    padding: 8px 16px;
+    border-radius: 8px;
+    font-size: 0.9rem;
+    font-weight: 500;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+/* --- HOVER EFFECTS (Super Bright Neon Green) --- */
+/* --- HOVER EFFECTS (Darker "Matrix" Neon Green) --- */
+
+/* 1. Card Glow */
+.tech-column:hover {
+    /* Deep Neon Green Border */
+    border-color: #00E054; 
+    
+    /* Darker, richer green glow */
+    box-shadow: 0 0 30px rgba(0, 224, 84, 0.4), inset 0 0 10px rgba(0, 224, 84, 0.1);
+    
+    transform: translateY(-5px); 
+    background: rgba(0, 224, 84, 0.03); /* Very subtle dark green tint */
+}
+
+/* 2. Icon Glow */
+.tech-column:hover .tech-icon {
+    /* Pure Green Icon */
+    color: #00E054; 
+    
+    /* A deep green light emitting from the icon */
+    text-shadow: 0 0 15px rgba(0, 224, 84, 0.8); 
+    
+    transform: scale(1.1);
+}
+
+/* 3. Pill Glow */
+.tech-column:hover .tech-pill {
+    background: rgba(0, 224, 84, 0.15); 
+    color: #ffffff; 
+    border-color: #00E054; 
+    box-shadow: 0 0 8px rgba(0, 224, 84, 0.3);
+}
+/* Section Container - Set height here to match Tech Stack */
+.success-stories-section {
+    position: relative;
+    width: 100%;
+    /* Keep this height to match your Tech Stack section */
+    min-height: 850px; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* BACKGROUND IMAGE CONFIGURATION */
+    background-image: url('success.jpg'); 
+    background-size: cover;   /* Ensures image covers the whole area */
+    background-position: center;
+    background-repeat: no-repeat;
+    
+    overflow: hidden;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+/* Content Styling */
+.content-wrapper {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 800px;
+    
+    /* GLASS EFFECT SETTINGS */
+    background: rgba(255, 255, 255, 0.25); /* Semi-transparent white */
+    backdrop-filter: blur(12px);            /* Blurs the image behind the card */
+    -webkit-backdrop-filter: blur(12px);    /* Safari support */
+    
+    /* Border and Shape */
+    border: 1px solid rgba(255, 255, 255, 0.6); /* Subtle white border */
+    border-radius: 20px;                        /* Rounded corners */
+    padding: 60px 40px;                         /* Spacing inside the card */
+    
+    /* Shadow to lift the card off the background */
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.15);
+    transform: translateZ(0); 
+    will-change: transform, backdrop-filter;
+}
+
+.section-title1 {
+    font-size: 3rem;
+    font-weight: 700;
+    color:black; /* Dark text for contrast against light bg */
+    margin-bottom: 1rem;
+}
+
+.section-subtitle2 {
+    font-size: 1.25rem;
+    color: black;
+    margin-bottom: 3rem;
+    line-height: 1.6;
+}
+
+/* Button Styling */
+.cta-button {
+    display: inline-block;
+    background-color: #003153; /* Prussian Blue */
+    color: #ffffff;
+    padding: 15px 32px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    text-decoration: none;
+    border-radius: 50px; /* Pill shape */
+    transition: background-color 0.3s ease, transform 0.2s ease;
+    box-shadow: 0 4px 6px rgba(0, 49, 83, 0.3);
+}
+
+.cta-button:hover {
+    background-color: #004a7c; /* Slightly lighter blue on hover */
+    transform: translateY(-2px);
+}
+.about-us-section {
+    position: relative;
+    width: 100%;
+    /* Consistent height with other sections */
+    min-height: 850px; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* BACKGROUND IMAGE SETUP */
+    background-image: url('team.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Keeps the background fixed while scrolling (Parallax effect) */
+    background-attachment: scroll;
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 40px 20px;
+}
+
+/* Dark Overlay: This adds a dark Prussian Blue tint over your image 
+   so the white text and glowing green elements pop out. */
+.about-us-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Adjust opacity (0.85) if you want to see more of your image */
+    background-color: rgba(0, 31, 63, 0.85); 
+    z-index: 1;
+}
+
+/* Container to ensure content sits above the overlay */
+.about-us-section .container {
+    position: relative;
+    z-index: 2;
+    width: 100%;
+}
+
+.section-title2 {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 3rem;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    text-shadow: 0 0 10px rgba(0, 255, 127, 0.3);
+}
+
+/* The Team Card - Glass Effect */
+/* The Upgraded Premium Glass Card */
+/* --- THE GLASS CARD --- */
+.team-card {
+    /* Dark semi-transparent blue base */
+    background: rgba(0, 31, 63, 0.5); 
+    
+    /* Surface Reflection Gradient */
+    background-image: linear-gradient(
+        135deg, 
+        rgba(255, 255, 255, 0.08) 0%, 
+        rgba(255, 255, 255, 0.01) 100%
+    );
+    
+    /* Strong Blur for the "Frosted" look */
+    backdrop-filter: blur(20px);         
+    -webkit-backdrop-filter: blur(20px); 
+    
+    /* Subtle White/Blue Border */
+    border: 1px solid rgba(100, 181, 246, 0.2); 
+    border-top: 1px solid rgba(100, 181, 246, 0.4); 
+    
+    border-radius: 24px;
+    padding: 60px 40px;
+    max-width: 400px;
+    margin: 0 auto;
+    text-align: center;
+    
+    /* Initial Shadow */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.4);
+    
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+    transform: translateZ(0); 
+    will-change: transform, backdrop-filter;
+}
+
+/* --- HOVER EFFECT --- */
+.team-card:hover {
+    transform: translateY(-10px);
+    /* Outer Blue Glow on Hover */
+    box-shadow: 
+        0 20px 40px rgba(0, 0, 0, 0.5), 
+        0 0 30px rgba(0, 123, 255, 0.3); 
+    border-color: rgba(0, 123, 255, 0.5); /* Blue Border on Hover */
+}
+
+/* --- PROFILE IMAGE CIRCLE (The Key Feature) --- */
+.profile-img-container {
+    position: relative;
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 25px;
+    border-radius: 50%;
+    padding: 5px;
+    
+    /* SOLID ELECTRIC BLUE GRADIENT RING */
+    background: linear-gradient(180deg, #007bff, #00c6ff); 
+    
+    /* PERMANENT BLUE GLOW */
+    box-shadow: 0 0 25px rgba(0, 123, 255, 0.6); 
+}
+
+.profile-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    /* Dark border to separate image from the glowing ring */
+    border: 3px solid #001f3f; 
+    background-color: #fff;
+}
+
+/* Typography */
+.member-name {
+    color: #ffffff;
+    font-size: 1.8rem;
+    margin-bottom: 15px;
+    font-weight: 700;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.5);
+}
+
+.member-bio {
+    color: #e0e6ed; 
+    font-size: 1rem;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+/* Social Icons */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+}
+
+.social-icon {
+    color: #ffffff;
+    font-size: 1.5rem;
+    transition: all 0.3s ease;
+}
+
+/* Icons turn Neon Blue on Hover */
+.social-icon:hover {
+    color: #00c6ff; 
+    transform: translateY(-3px);
+    text-shadow: 0 0 15px rgba(0, 198, 255, 0.8);
+}
+.contact-section {
+    position: relative;
+    width: 100%;
+    min-height: 850px; 
+    
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    
+    /* BACKGROUND IMAGE SETUP */
+    background-image: url('reachushere.jpg'); 
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    /* Parallax effect (image stays still while scrolling) */
+    background-attachment: scroll; 
+    
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 60px 20px;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 3rem;
+    font-weight: 700;
+    color: #ffffff;
+    margin-bottom: 3rem;
+    text-transform: capitalize;
+    text-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.contact-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    max-width: 1000px;
+    width: 100%;
+    margin: 0 auto;
+    
+    /* 1. High Transparency (0.25) so background image shows through */
+    background: rgba(0, 31, 63, 0.25); 
+    
+    /* 2. Gradient Sheen (Subtle reflection) */
+    background-image: linear-gradient(
+        135deg, 
+        rgba(255, 255, 255, 0.05) 0%, 
+        rgba(255, 255, 255, 0.01) 100%
+        
+    );
+    
+    /* 3. Strong Blur to frost the background image behind it */
+    backdrop-filter: blur(15px);
+    -webkit-backdrop-filter: blur(15px);
+    
+    /* 4. Glass Borders */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    
+    /* 5. Soft Shadow to lift it slightly */
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.3);
+    
+    border-radius: 20px;
+    overflow: hidden;
+    transition: transform 0.3s ease;
+    transform: translateZ(0); 
+    will-change: transform, backdrop-filter;
+}
+.contact-wrapper:hover {
+    transform: translateY(-5px); /* Gentle float on hover */
+}
+
+/* --- LEFT COLUMN: FORM --- */
+.form-column {
+    flex: 1;
+    min-width: 350px;
+    padding: 50px 40px;
+    /* Light divider line */
+    border-right: 1px solid rgba(255, 255, 255, 0.08); 
+}
+.form-group {
+    margin-bottom: 25px;
+}
+
+.form-input {
+    width: 100%;
+    /* Very see-through dark tint */
+    background: rgba(0, 0, 0, 0.2); 
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 15px 20px;
+    border-radius: 8px;
+    color: #fff;
+    font-size: 1rem;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.form-input::placeholder {
+    color: rgba(255, 255, 255, 0.6);
+}
+.form-input:focus {
+    /* On focus, they become slightly more solid/readable */
+    background: rgba(0, 0, 0, 0.4); 
+    border-color: #00ff7f; /* Green Focus Border */
+    box-shadow: 0 0 10px rgba(0, 255, 127, 0.1);
+}
+.submit-btn {
+    width: 100%;
+    padding: 15px;
+    /* Bright Green Gradient */
+    background: linear-gradient(90deg, #00ff7f, #00c853); 
+    color: #001f3f;
+    font-weight: 700;
+    font-size: 1.1rem;
+    border: none;
+    border-radius: 50px;
+    cursor: pointer;
+    box-shadow: 0 4px 15px rgba(0, 255, 127, 0.3);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+.submit-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(0, 255, 127, 0.5);
+}
+
+/* --- RIGHT COLUMN: INFO --- */
+.info-column {
+    flex: 1;
+    min-width: 350px;
+    padding: 50px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    /* Ensure no solid background here covers the glass */
+    background: transparent; 
+}
+.info-item {
+    display: flex;
+    align-items: flex-start;
+    margin-bottom: 40px;
+}
+
+.icon-box {
+    font-size: 1.5rem;
+    color: #00ff7f; /* Green Icons */
+    margin-right: 20px;
+    min-width: 30px;
+}
+
+.info-text h4 {
+    color: #00ff7f; /* Green Headings */
+    font-size: 1.1rem;
+    margin-bottom: 5px;
+    font-weight: 600;
+}
+
+.info-text p {
+    color: #e0e0e0;
+    font-size: 1rem;
+    line-height: 1.5;
+}
+
+/* Mobile Responsiveness */
+@media (max-width: 768px) {
+    .contact-wrapper {
+        flex-direction: column;
+    }
+    .form-column {
+        border-right: none;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+    }
+}
+/* --- FOOTER MAIN SECTION --- */
+.site-footer {
+    background-color: #000d1a; /* Very dark, almost black blue */
+    color: #b0c4de; /* Light grey-blue text for readability */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    padding: 80px 20px 20px;
+    border-top: 1px solid rgba(255, 255, 255, 0.05);
+}
+
+.footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: grid;
+    /* Creates 4 columns. The first one is slightly wider (1.5fr) */
+    grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+    gap: 40px;
+    margin-bottom: 60px;
+}
+
+/* Headings */
+/* Center the Heading Text */
+.footer-heading {
+    text-align: center;         /* Centers the text in the column */
+    color: #ffffff;
+    font-size: 1.2rem;
+    margin-bottom: 25px;
+    position: relative;
+    padding-bottom: 12px;
+    font-weight: 600;
+}
+
+/* Center the Green Bar */
+.footer-heading::after {
+    content: '';
+    position: absolute;
+    
+    /* These two lines center the bar perfectly: */
+    left: 50%;                  
+    transform: translateX(-50%);
+    
+    bottom: 0;
+    width: 40px;                /* Length of the bar */
+    height: 4px;                /* Thickness */
+    background-color: #00ff7f;  /* Neon Green */
+    border-radius: 2px;
+}
+
+/* --- COLUMN 1: BRANDING --- */
+.footer-logo h2 {
+    margin-bottom: 0;
+    font-size: 1.8rem;
+    color: #fff;
+}
+
+.footer-logo .highlight {
+    color: #00ff7f; /* Green "ai" */
+}
+
+.company-desc {
+    line-height: 1.6;
+    margin-bottom: 25px;
+    font-size: 0.95rem;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    color: #fff;
+    transition: all 0.3s ease;
+    text-decoration: none;
+}
+
+.social-icons a:hover {
+    background: #00ff7f;
+    color: #000;
+    transform: translateY(-3px);
+}
+
+/* --- LINKS LISTS --- */
+.footer-links {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    text-align: center;
+}
+
+.footer-links li {
+    margin-bottom: 12px;
+}
+
+.footer-links a {
+    color: #b0c4de;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+}
+
+.footer-links a:hover {
+    color: #00ff7f; /* Green on hover */
+    padding-left: 5px; /* Slight slide effect */
+}
+
+/* --- NEWSLETTER --- */
+.newsletter-desc {
+    margin-bottom: 20px;
+    font-size: 0.95rem;
+    line-height: 1.5;
+    text-align: center;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.newsletter-form input {
+    padding: 12px 15px;
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    border-radius: 5px;
+    color: #fff;
+    outline: none;
+}
+
+.newsletter-form input:focus {
+    border-color: #00ff7f;
+}
+
+.newsletter-form button {
+    padding: 12px;
+    background-color: #003153; /* Prussian Blue button */
+    color: #fff;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background 0.3s;
+}
+
+.newsletter-form button:hover {
+    background-color: #00ff7f;
+    color: #001f3f;
+}
+
+/* --- BOTTOM BAR --- */
+.footer-bottom {
+    border-top: 1px solid rgba(255, 255, 255, 0.1);
+    padding-top: 25px;
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    font-size: 0.85rem;
+    color: #718096;
+}
+
+.legal-links a {
+    color: #718096;
+    text-decoration: none;
+    margin-left: 20px;
+    transition: color 0.2s;
+}
+
+.legal-links a:hover {
+    color: #fff;
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 900px) {
+    .footer-container {
+        grid-template-columns: 1fr 1fr; /* 2 columns on tablets */
+    }
+}
+
+@media (max-width: 600px) {
+    .footer-container {
+        grid-template-columns: 1fr; /* 1 column on mobile */
+        text-align: center;
+    }
+    
+    .footer-heading::after {
+        left: 50%;
+        transform: translateX(-50%); /* Center the dash */
+    }
+    
+    .social-icons {
+        justify-content: center;
+    }
+    
+    .footer-bottom {
+        flex-direction: column;
+        align-items: center;
+        gap: 15px;
+    }
+    
+    .legal-links a {
+        margin: 0 10px;
+    }
+}
+.footer-logo {
+    display: flex;       /* Aligns image and text side-by-side */
+    align-items: center; /* Vertically centers them */
+    gap: 15px;           /* Adds space between the logo image and the text */
+    margin-bottom: 20px;
+}
+.logo-img {
+    width: 50px;         /* Adjust this size (e.g., 40px or 60px) to fit your design */
+    height: auto;        /* Keeps the aspect ratio correct */
+}
+/* Disable fixed backgrounds on mobile/tablets to stop lag */
+@media (max-width: 1024px) {
+    section, .success-stories-section, .about-us-section, .contact-section {
+        background-attachment: scroll !important;
+    }
+}
+.hero h1, 
+.hero h1 span, 
+.hero p, 
+.typewriter, 
+.highlight {
+    /* 1. Kills any rotation */
+    transform: none !important; 
+    rotate: 0deg !important;
+    
+    /* 2. Kills any leaning/skewing */
+    font-style: normal !important; 
+    
+    /* 3. Ensures the container is flat */
+    perspective: none !important;
+}
